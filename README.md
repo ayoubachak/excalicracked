@@ -15,6 +15,10 @@ yarn start
 
 The development app opens at `http://localhost:3000`. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and maintenance notes.
 
+## Connected services
+
+By default, some inherited features still use Excalidraw-hosted endpoints for share links, public libraries, live collaboration, and AI. Review the `VITE_APP_*` service URLs in [.env.production](.env.production) before deploying your own public instance, and replace them with services you operate or intend to use. Usage tracking is disabled in this fork.
+
 ## Upstream
 
 This repository keeps the complete Excalidraw Git history. The `upstream` remote points to the original project; `main` is the working branch for ExcaliCracked.
