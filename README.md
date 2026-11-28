@@ -1,6 +1,6 @@
 # ExcaliCracked
 
-**ExcaliCracked** is a personal, open source fork of [Excalidraw](https://github.com/excalidraw/excalidraw), the hand-drawn virtual whiteboard. It starts with Excalidraw's editor and app; this fork is a place to experiment with AI features and make the everyday drawing workflow fit casual use.
+**ExcaliCracked** is an independent, open-source fork of [Excalidraw](https://github.com/excalidraw/excalidraw), the hand-drawn virtual whiteboard.
 
 > ExcaliCracked is an independent project and is not affiliated with or endorsed by Excalidraw. Excalidraw's name, logo, and project remain the property of their respective owners.
 
@@ -13,7 +13,7 @@ yarn install
 yarn start
 ```
 
-The development app opens at `http://localhost:3000`. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and maintenance notes.
+The development app opens at `http://localhost:3001`. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and maintenance notes.
 
 ## Connected services
 

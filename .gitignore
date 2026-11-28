@@ -1,8 +1,7 @@
 .DS_Store
-.env.development.local
+.env
+.env.*.local
 .env.local
-.env.production.local
-.env.test.local
 .envrc
 .eslintcache
 .history
@@ -23,7 +22,14 @@ yarn-debug.log*
 yarn-error.log*
 packages/excalidraw/types
 coverage
+/test-results/
+/playwright-report/
 dev-dist
 html
 meta*.json
 .claude
+.codex/
+.husky/_/
+*.private.md
+private-notes/
+conversation-dumps/
