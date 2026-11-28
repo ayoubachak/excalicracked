@@ -7,9 +7,17 @@ Small fixes, ideas, and focused pull requests are welcome.
 1. Install Node.js 18 or newer and Yarn Classic 1.22.22.
 2. Run `yarn install` at the repository root.
 3. Run `yarn start` to launch the app locally.
-4. Before opening a pull request, run the relevant check for your change. The repository also provides `yarn test:all` for the full upstream check suite.
+4. Run `yarn test:all` before handing off a change for publication.
 
 Please describe what changed and how you checked it. Keep pull requests focused and preserve Excalidraw's existing license and attribution notices.
+
+## Tests
+
+- Add a browser test under `e2e/` when a user workflow changes. Use the shared Playwright fixture to run on loopback with external requests blocked.
+- Add a Vitest unit test for changed logic or an integration test for changed behavior that crosses a boundary. Place tests near the code they cover. Use a local fixture for external systems.
+- For fixes, verify the new test fails before the fix. Assert user-visible results for browser tests and keep test data synthetic.
+
+Install Chromium with `yarn playwright install chromium`. Run `yarn test:e2e` for browser tests or `yarn test:e2e --headed` to watch them. The test runner starts its own local app. Run `yarn test:app --watch=false` for unit and integration tests. `yarn test:all` runs both suites with lint, formatting, and type checks.
 
 ## Codebase service
 
@@ -17,7 +25,7 @@ The service owns repository access and runs separately from the drawing app. Kee
 
 Start with a configured local coding agent when implementing the runner. Run the configured executable with an argument array and scope its access to the connected repositories. Use the same input and output checks when adding model endpoints. Test cancellation, timeouts, malformed output, and offline use without live accounts or models.
 
-GitHub runs **Lint and types** and **Unit tests** on pull requests. Require both checks in the branch ruleset for `main` and any protected release branch.
+GitHub runs **Lint and types**, **Unit and integration tests**, and **End-to-end tests** on pull requests. Require all three checks in the branch ruleset for `main` and any protected release branch.
 
 ## Public repository privacy
 

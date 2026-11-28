@@ -4,7 +4,7 @@
 
 ## Checks
 
-<!-- List the checks you ran and anything that still needs checking. -->
+<!-- List the end-to-end and unit or integration coverage for the change, the checks you ran, and anything still unverified. -->
 
 ## Before publishing
 

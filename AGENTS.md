@@ -10,7 +10,14 @@
 - Keep changes small. Use existing code before adding a dependency or abstraction. Give each module one responsibility and split it when callers need to change it for unrelated reasons.
 - Put codebase service rules and the contracts they use in `codebase-service/core/`. Keep processes, files, network requests, and vendor SDKs in service adapters. Connect the adapters at startup. The drawing app talks to the service through its API.
 - Keep adapter contracts small and defined by what the caller needs. A new adapter should fit without edits to the drawing UI or the shared workflow. Validate data returned by a tool or model before it reaches the editor.
-- Cover behavior changes with targeted tests. Run `yarn test:all` before handing off work for publication. Report what passed and what still needs checking. Keep the checks in place when fixing failures.
+- Run `yarn test:all` before handing off work for publication. Report what passed and what still needs checking. Keep the checks in place when fixing failures.
+
+# Test requirements
+
+- Every behavior change needs automated coverage in the same change. For a bug, add a regression test that can reproduce it before the fix.
+- Add or update a Playwright end-to-end test for every new or changed user workflow. Exercise the running app through the browser and assert the result a user gets.
+- Cover changed logic with unit tests and changed boundaries with integration tests. Exercise the real components that meet at the boundary, using fixtures for external services.
+- Keep the default suite repeatable and safe to run locally and in CI. Use synthetic data and local fixtures. Avoid live accounts, model calls, and fixed delays.
 
 # Public repository privacy
 
