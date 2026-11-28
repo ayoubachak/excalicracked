@@ -5,6 +5,13 @@
 - For new DOM/browser API usage, use `app.ownerDocument` and `app.ownerWindow` instead of globals; without `app`, derive them from the mounted node's `ownerDocument` and its `defaultView`.
 - When overriding properties of an existing type, prefer `Merge<Base, Overrides>` from `@excalidraw/common/utility-types` over `Omit<Base, keyof Overrides> & Overrides`.
 
+# Code quality
+
+- Keep changes small. Use existing code before adding a dependency or abstraction. Give each module one responsibility and split it when callers need to change it for unrelated reasons.
+- Put codebase service rules and the contracts they use in `codebase-service/core/`. Keep processes, files, network requests, and vendor SDKs in service adapters. Connect the adapters at startup. The drawing app talks to the service through its API.
+- Keep adapter contracts small and defined by what the caller needs. A new adapter should fit without edits to the drawing UI or the shared workflow. Validate data returned by a tool or model before it reaches the editor.
+- Cover behavior changes with targeted tests. Run `yarn test:all` before handing off work for publication. Report what passed and what still needs checking. Keep the checks in place when fixing failures.
+
 # Public repository privacy
 
 This repository is public. Treat every pushed branch, tag, commit, pull request, issue, release, workflow log, and artifact as public immediately.

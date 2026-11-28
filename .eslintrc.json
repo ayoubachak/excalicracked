@@ -42,6 +42,68 @@
   },
   "overrides": [
     {
+      "files": ["codebase-service/**/*.{ts,tsx}", "excalidraw-app/**/*.{ts,tsx}", "packages/excalidraw/**/*.{ts,tsx}"],
+      "settings": {
+        "import/resolver": {
+          "node": {
+            "extensions": [".js", ".jsx", ".ts", ".tsx", ".json"]
+          }
+        }
+      },
+      "rules": {
+        "import/no-restricted-paths": [
+          "error",
+          {
+            "zones": [
+              {
+                "target": ["./excalidraw-app", "./packages/excalidraw"],
+                "from": "./codebase-service",
+                "message": "Use the service API to reach codebase features."
+              },
+              {
+                "target": "./codebase-service",
+                "from": ["./excalidraw-app", "./packages/excalidraw"],
+                "message": "Keep the service independent of the drawing app."
+              },
+              {
+                "target": "./codebase-service/core",
+                "from": "./codebase-service",
+                "except": ["./core"],
+                "message": "Define the contract in core and inject its implementation."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["codebase-service/**/*.{ts,tsx}"],
+      "settings": {
+        "import/extensions": [".js", ".jsx", ".ts", ".tsx"]
+      },
+      "rules": {
+        "import/no-cycle": ["error", { "ignoreExternal": true }]
+      }
+    },
+    {
+      "files": ["codebase-service/core/**/*.{ts,tsx}"],
+      "rules": {
+        "import/no-nodejs-modules": "error",
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["ai", "openai", "@ai-sdk/**", "@anthropic-ai/**", "@google/genai", "@modelcontextprotocol/**", "@agentclientprotocol/**", "react", "react-dom", "jotai"],
+                "message": "Keep SDK and UI imports out of core."
+              }
+            ]
+          }
+        ],
+        "no-restricted-globals": ["error", "fetch", "process", "require", "window", "document"]
+      }
+    },
+    {
       "files": ["packages/excalidraw/**/*.{ts,tsx}"],
       "excludedFiles": ["packages/excalidraw/**/*.test.{ts,tsx}", "packages/excalidraw/**/*.test.*.{ts,tsx}"],
       "rules": {
