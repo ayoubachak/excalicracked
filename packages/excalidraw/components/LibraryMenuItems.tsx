@@ -37,7 +37,7 @@ import "./LibraryMenuItems.scss";
 
 import { TextField } from "./TextField";
 
-import { useEditorInterface } from "./App";
+import { useAppProps, useEditorInterface } from "./App";
 
 import { Button } from "./Button";
 
@@ -81,6 +81,7 @@ export default function LibraryMenuItems({
   onSelectItems: (id: LibraryItem["id"][]) => void;
 }) {
   const editorInterface = useEditorInterface();
+  const showExternalLinks = useAppProps().UIOptions.showExternalLinks !== false;
   const libraryContainerRef = useRef<HTMLDivElement>(null);
   const scrollPosition = useScrollPosition<HTMLDivElement>(libraryContainerRef);
 
@@ -279,7 +280,7 @@ export default function LibraryMenuItems({
             </div>
           )}
           <div className="library-menu-items__no-items__hint">
-            {publishedItems.length > 0
+            {!showExternalLinks || publishedItems.length > 0
               ? t("library.hint_emptyPrivateLibrary")
               : t("library.hint_emptyLibrary")}
           </div>

@@ -19,7 +19,7 @@ For the on-prem editor and the hosted setup, see [deployment](deploy/README.md).
 
 ## Connected services
 
-By default, some inherited features still use Excalidraw-hosted endpoints for share links, public libraries, live collaboration, and AI. Review the `VITE_APP_*` service URLs in [.env.production](.env.production) before deploying your own public instance, and replace them with services you operate or intend to use. Usage tracking is disabled in this fork.
+Drawing, local libraries, and file exports work without a connected service. Share links and live collaboration are available only when you configure your own `VITE_APP_BACKEND_V2_GET_URL`, `VITE_APP_BACKEND_V2_POST_URL`, `VITE_APP_WS_SERVER_URL`, and `VITE_APP_FIREBASE_CONFIG` at build time. The app has no default AI service.
 
 ## Upstream
 

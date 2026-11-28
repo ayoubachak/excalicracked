@@ -6,10 +6,8 @@ import { ViteEjsPlugin } from "vite-plugin-ejs";
 import { VitePWA } from "vite-plugin-pwa";
 import checker from "vite-plugin-checker";
 import { createHtmlPlugin } from "vite-plugin-html";
-import Sitemap from "vite-plugin-sitemap";
 import { woff2BrowserPlugin } from "../scripts/woff2/woff2-vite-plugins";
 
-import { APP_ROUTES } from "./app_routes";
 import { MERMAID_CHUNKS_LIST_NAME } from "./data/cacheMermaidChunks";
 
 import type { Plugin, Rollup } from "vite";
@@ -272,14 +270,6 @@ export default defineConfig(({ mode }) => {
       assetsInlineLimit: 0,
     },
     plugins: [
-      Sitemap({
-        hostname: "https://excalidraw.com",
-        outDir: "build",
-        exclude: ["/404"],
-        changefreq: "monthly",
-        // its static in public folder
-        generateRobotsTxt: false,
-      }),
       woff2BrowserPlugin(),
       lazyChunksPlugin(
         /[\\/]node_modules[\\/]@excalidraw[\\/]mermaid-to-excalidraw[\\/]/,
@@ -308,16 +298,7 @@ export default defineConfig(({ mode }) => {
         },
 
         workbox: {
-          // Serve the cached app shell only for the paths the app lives on
-          // (matched against pathname + search). Anything else goes to the
-          // network, so that unknown paths get the server's 404.
-          // To add a path, add it to APP_ROUTES.
-          navigateFallbackAllowlist: [
-            /^\/(\?|$)/,
-            ...Object.values(APP_ROUTES).map(
-              (route) => new RegExp(`^${route}(\\?|$)`),
-            ),
-          ],
+          navigateFallbackAllowlist: [/^\/(\?|$)/],
           // don't precache fonts, locales and separate chunks
           globIgnores: [
             "404.html",
@@ -407,11 +388,15 @@ export default defineConfig(({ mode }) => {
           maximumFileSizeToCacheInBytes: 2.3 * 1024 ** 2, // 2.3MB
         },
         manifest: {
-          short_name: "Excalidraw",
-          name: "Excalidraw",
-          description:
-            "Excalidraw is a whiteboard tool that lets you easily sketch diagrams that have a hand-drawn feel to them.",
+          short_name: "ExcaliCracked",
+          name: "ExcaliCracked",
+          description: "A sketchboard for ideas and systems.",
           icons: [
+            {
+              src: "android-chrome-512x512.png",
+              sizes: "512x512",
+              type: "image/png",
+            },
             {
               src: "android-chrome-192x192.png",
               sizes: "192x192",
@@ -444,38 +429,6 @@ export default defineConfig(({ mode }) => {
               accept: {
                 "application/vnd.excalidraw+json": [".excalidraw"],
               },
-            },
-          ],
-          screenshots: [
-            {
-              src: "/screenshots/virtual-whiteboard.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/wireframe.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/illustration.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/shapes.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/collaboration.png",
-              type: "image/png",
-              sizes: "462x945",
-            },
-            {
-              src: "/screenshots/export.png",
-              type: "image/png",
-              sizes: "462x945",
             },
           ],
         },

@@ -243,6 +243,49 @@ describe("library", () => {
 });
 
 describe("library menu", () => {
+  it("can rename a local library item without the public publishing form", async () => {
+    const { container, getByRole, getByText, queryByText } = await render(
+      <Excalidraw UIOptions={{ showExternalLinks: false }} />,
+    );
+    await act(() =>
+      h.app.library.updateLibrary({
+        libraryItems: [
+          {
+            id: "wall",
+            name: "Wall",
+            status: "unpublished",
+            created: 1,
+            elements: [API.createElement({ type: "rectangle" })],
+          },
+        ],
+        openLibraryMenu: true,
+      }),
+    );
+    const item = await waitFor(() => {
+      const dragger = container.querySelector(".library-unit__dragger");
+      expect(dragger).not.toBeNull();
+      return dragger!;
+    });
+    fireEvent.click(item, { shiftKey: true });
+    fireEvent.click(
+      queryByTestId(
+        container.querySelector(".layer-ui__library")!,
+        "dropdown-menu-button",
+      )!,
+    );
+    fireEvent.click(getByText("Rename library items"));
+    expect(queryByText(/public library repository/i)).not.toBeInTheDocument();
+    fireEvent.change(getByRole("textbox", { name: "Item name" }), {
+      target: { value: "Partition" },
+    });
+    fireEvent.click(getByRole("button", { name: /^Done$/ }));
+    await waitFor(async () =>
+      expect(await h.app.library.getLatestLibrary()).toEqual([
+        expect.objectContaining({ id: "wall", name: "Partition" }),
+      ]),
+    );
+  });
+
   it("should load library from file picker", async () => {
     const { container } = await render(<Excalidraw />);
 

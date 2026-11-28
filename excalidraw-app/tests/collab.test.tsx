@@ -16,6 +16,11 @@ import ExcalidrawApp from "../App";
 
 const { h } = window;
 
+vi.mock("../app_constants", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../app_constants")>()),
+  onlineServicesEnabled: true,
+}));
+
 Object.defineProperty(window, "crypto", {
   value: {
     getRandomValues: (arr: number[]) =>
