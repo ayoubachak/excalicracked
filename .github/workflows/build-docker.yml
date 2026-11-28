@@ -1,13 +1,56 @@
-name: Build Docker image
+name: On-prem build
 
 on:
+  pull_request:
+    paths:
+      - ".dockerignore"
+      - ".github/workflows/build-docker.yml"
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - "deploy/**"
+      - "e2e/**"
+      - "excalidraw-app/**"
+      - "packages/**"
+      - "public/**"
+      - "scripts/**"
+      - "package.json"
+      - "playwright.config.ts"
+      - "yarn.lock"
+      - ".env.production"
+      - "tsconfig.json"
   push:
-    branches:
-      - release
+    branches: [main, staging]
+
+permissions:
+  contents: read
 
 jobs:
-  build-docker:
-    runs-on: ubuntu-latest
+  container:
+    name: Check the on-prem container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      EXCALICRACKED_PORT: "4177"
+      TEST_BUILT_APP: "1"
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-      - run: docker build -t excalidraw .
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: 24.x
+      - name: Start the container
+        run: docker compose up --build --wait --wait-timeout 60
+      - name: Check runtime headers
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:4177/healthz
+          curl --fail --silent --show-error --head http://127.0.0.1:4177/ | grep -i "connect-src 'self'"
+      - name: Run browser tests on the built app
+        run: |
+          corepack enable
+          yarn install --frozen-lockfile
+          yarn playwright install --with-deps chromium
+          yarn test:e2e
+      - name: Stop the container
+        if: always()
+        run: docker compose down

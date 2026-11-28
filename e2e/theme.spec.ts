@@ -15,3 +15,19 @@ test("starts in dark mode and remembers a light theme choice", async ({
   await expect(page.locator("canvas.interactive")).toBeVisible();
   await expect(editor).not.toHaveClass(/\btheme--dark\b/);
 });
+
+test("opens the editor even with a legacy cloud redirect cookie", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  if (!baseURL) {
+    throw new Error("Set a base URL for the browser tests");
+  }
+  await context.addCookies([
+    { name: "excplus-autoredirect", value: "true", url: baseURL },
+  ]);
+  await page.goto("/");
+  await expect(page.locator("canvas.interactive")).toBeVisible();
+  await expect(page).toHaveURL(new URL("/", baseURL).href);
+});
