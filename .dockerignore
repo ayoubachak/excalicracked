@@ -4,6 +4,7 @@
 !.eslintrc.json
 !.npmrc
 !.prettierrc
+!deploy/
 !excalidraw-app/
 !package.json
 !public/
@@ -17,3 +18,6 @@
 **/build
 **/dist
 **/node_modules
+**/.env.local
+**/.env.*.local
+**/*.private.md

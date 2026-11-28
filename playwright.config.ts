@@ -20,14 +20,17 @@ export default defineConfig({
       args: ["--disable-blink-features=FileSystemAccessLocal"],
     },
   },
-  webServer: {
-    command: `yarn --cwd ./excalidraw-app vite --host 127.0.0.1 --port ${port} --strictPort --no-open`,
-    env: {
-      VITE_APP_ENABLE_ESLINT: "false",
-      VITE_APP_ENABLE_TRACKING: "false",
-    },
-    url: baseURL,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer:
+    process.env.TEST_BUILT_APP === "1"
+      ? undefined
+      : {
+          command: `yarn --cwd ./excalidraw-app vite --host 127.0.0.1 --port ${port} --strictPort --no-open`,
+          env: {
+            VITE_APP_ENABLE_ESLINT: "false",
+            VITE_APP_ENABLE_TRACKING: "false",
+          },
+          url: baseURL,
+          reuseExistingServer: false,
+          timeout: 120_000,
+        },
 });
