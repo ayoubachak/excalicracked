@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <title>ExcaliCracked — Sketchboard</title>
@@ -14,7 +14,7 @@
     <!-- Primary Meta Tags -->
     <meta
       name="title"
-      content="ExcaliCracked is a casual, open source sketchboard based on Excalidraw."
+      content="ExcaliCracked is an open-source sketchboard based on Excalidraw."
     />
     <meta
       name="description"
@@ -51,9 +51,8 @@
       content="https://excalidraw.com/og-image-3.png"
     />
 
-
     <!------------------------------------------------------------------------->
-    <!--   to minimize white flash on load when user has dark mode enabled   -->
+    <!-- Apply the saved or default theme before the editor loads. -->
     <script>
       try {
         function setTheme(theme) {
@@ -72,7 +71,7 @@
               ? "dark"
               : "light";
           } else {
-            return theme || "light";
+            return theme === "light" ? "light" : "dark";
           }
         }
 
