@@ -1202,6 +1202,8 @@ export type CanvasActions = Partial<{
 
 export type UIOptions = Partial<{
   dockedSidebarBreakpoint: number;
+  /** Show upstream help links and public library actions. Defaults to true. */
+  showExternalLinks: boolean;
   canvasActions: CanvasActions;
   tools: {
     image: boolean;

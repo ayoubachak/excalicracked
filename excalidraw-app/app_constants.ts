@@ -52,10 +52,10 @@ export const STORAGE_KEYS = {
   __LEGACY_LOCAL_STORAGE_LIBRARY: "excalidraw-library",
 } as const;
 
-export const COOKIES = {
-  AUTH_STATE_COOKIE: "excplus-auth",
-} as const;
-
-export const isExcalidrawPlusSignedUser = document.cookie.includes(
-  COOKIES.AUTH_STATE_COOKIE,
-);
+// Configure these together to enable link sharing and collaboration.
+export const onlineServicesEnabled = [
+  import.meta.env.VITE_APP_BACKEND_V2_GET_URL,
+  import.meta.env.VITE_APP_BACKEND_V2_POST_URL,
+  import.meta.env.VITE_APP_WS_SERVER_URL,
+  import.meta.env.VITE_APP_FIREBASE_CONFIG,
+].every(Boolean);

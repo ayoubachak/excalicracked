@@ -1,11 +1,14 @@
 import Trans from "@excalidraw/excalidraw/components/Trans";
+import {
+  EditorJotaiProvider,
+  editorJotaiStore,
+} from "@excalidraw/excalidraw/editor-jotai";
 import { t } from "@excalidraw/excalidraw/i18n";
 import * as Sentry from "@sentry/browser";
 import React from "react";
 
 interface TopErrorBoundaryState {
   hasError: boolean;
-  sentryEventId: string;
   localStorage: string;
 }
 
@@ -15,12 +18,18 @@ export class TopErrorBoundary extends React.Component<
 > {
   state: TopErrorBoundaryState = {
     hasError: false,
-    sentryEventId: "",
     localStorage: "",
   };
 
   render() {
-    return this.state.hasError ? this.errorSplash() : this.props.children;
+    if (this.state.hasError) {
+      return (
+        <EditorJotaiProvider store={editorJotaiStore}>
+          {this.errorSplash()}
+        </EditorJotaiProvider>
+      );
+    }
+    return this.props.children;
   }
 
   componentDidCatch(error: Error, errorInfo: any) {
@@ -35,11 +44,10 @@ export class TopErrorBoundary extends React.Component<
 
     Sentry.withScope((scope) => {
       scope.setExtras(errorInfo);
-      const eventId = Sentry.captureException(error);
+      Sentry.captureException(error);
 
       this.setState((state) => ({
         hasError: true,
-        sentryEventId: eventId,
         localStorage: JSON.stringify(_localStorage),
       }));
     });
@@ -50,26 +58,6 @@ export class TopErrorBoundary extends React.Component<
       event.preventDefault();
       (event.target as HTMLTextAreaElement).select();
     }
-  }
-
-  private async createGithubIssue() {
-    let body = "";
-    try {
-      const templateStrFn = (
-        await import(
-          /* webpackChunkName: "bug-issue-template" */ "../bug-issue-template"
-        )
-      ).default;
-      body = encodeURIComponent(templateStrFn(this.state.sentryEventId));
-    } catch (error: any) {
-      console.error(error);
-    }
-
-    window.open(
-      `https://github.com/excalidraw/excalidraw/issues/new?body=${body}`,
-      "_blank",
-      "noopener noreferrer",
-    );
   }
 
   private errorSplash() {
@@ -115,22 +103,12 @@ export class TopErrorBoundary extends React.Component<
           </div>
           <div>
             <div className="ErrorSplash-paragraph">
-              {t("errorSplash.trackedToSentry", {
-                eventId: this.state.sentryEventId,
-              })}
-            </div>
-            <div className="ErrorSplash-paragraph">
-              <Trans
-                i18nKey="errorSplash.openIssueMessage"
-                button={(el) => (
-                  <button onClick={() => this.createGithubIssue()}>{el}</button>
-                )}
-              />
-            </div>
-            <div className="ErrorSplash-paragraph">
               <div className="ErrorSplash-details">
-                <label>{t("errorSplash.sceneContent")}</label>
+                <label htmlFor="error-splash-scene">
+                  {t("errorSplash.sceneContent")}
+                </label>
                 <textarea
+                  id="error-splash-scene"
                   rows={5}
                   onPointerDown={this.selectTextArea}
                   readOnly={true}

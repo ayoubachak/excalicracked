@@ -11,7 +11,7 @@ import { useAtom } from "../editor-jotai";
 import { useLibraryCache } from "../hooks/useLibraryItemSvg";
 import { t } from "../i18n";
 
-import { useApp, useExcalidrawSetAppState } from "./App";
+import { useApp, useAppProps, useExcalidrawSetAppState } from "./App";
 import ConfirmDialog from "./ConfirmDialog";
 import { Dialog } from "./Dialog";
 import { isLibraryMenuOpenAtom } from "./LibraryMenu";
@@ -54,6 +54,7 @@ export const LibraryDropdownMenuButton: React.FC<{
   appState,
   className,
 }) => {
+  const canPublish = useAppProps().UIOptions.showExternalLinks !== false;
   const [libraryItemsData] = useAtom(libraryItemsAtom);
   const [isLibraryMenuOpen, setIsLibraryMenuOpen] = useAtom(
     isLibraryMenuOpenAtom,
@@ -226,7 +227,11 @@ export const LibraryDropdownMenuButton: React.FC<{
               onSelect={() => setShowPublishLibraryDialog(true)}
               data-testid="lib-dropdown--remove"
             >
-              {t("buttons.publishLibrary")}
+              {t(
+                canPublish
+                  ? "buttons.publishLibrary"
+                  : "buttons.renameLibraryItems",
+              )}
             </DropdownMenu.Item>
           )}
           {!!items.length && (
@@ -251,6 +256,7 @@ export const LibraryDropdownMenuButton: React.FC<{
       {showRemoveLibAlert && renderRemoveLibAlert()}
       {showPublishLibraryDialog && (
         <PublishLibrary
+          allowPublishing={canPublish}
           onClose={() => setShowPublishLibraryDialog(false)}
           libraryItems={getSelectedItems(
             libraryItemsData.libraryItems,
@@ -261,8 +267,12 @@ export const LibraryDropdownMenuButton: React.FC<{
             onPublishLibSuccess(data, libraryItemsData.libraryItems)
           }
           onError={(error) => window.alert(error)}
-          updateItemsInStorage={() =>
-            library.setLibrary(libraryItemsData.libraryItems)
+          updateItemsInStorage={(updatedItems) =>
+            library.setLibrary((items) =>
+              items.map(
+                (item) => updatedItems.find(({ id }) => id === item.id) ?? item,
+              ),
+            )
           }
           onRemove={(id: string) =>
             onSelectItems(selectedItems.filter((_id) => _id !== id))

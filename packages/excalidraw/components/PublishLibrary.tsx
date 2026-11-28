@@ -211,6 +211,7 @@ const SingleLibraryItem = ({
 };
 
 const PublishLibrary = ({
+  allowPublishing = true,
   onClose,
   libraryItems,
   appState,
@@ -219,6 +220,7 @@ const PublishLibrary = ({
   updateItemsInStorage,
   onRemove,
 }: {
+  allowPublishing?: boolean;
   onClose: () => void;
   libraryItems: LibraryItems;
   appState: UIAppState;
@@ -367,7 +369,7 @@ const PublishLibrary = ({
             index={index}
             onChange={(val, index) => {
               const items = clonedLibItems.slice();
-              items[index].name = val;
+              items[index] = { ...items[index], name: val };
               setClonedLibItems(items);
             }}
             onRemove={onRemove}
@@ -380,9 +382,34 @@ const PublishLibrary = ({
 
   const onDialogClose = useCallback(() => {
     updateItemsInStorage(clonedLibItems);
-    EditorLocalStorage.set(EDITOR_LS_KEYS.PUBLISH_LIBRARY, libraryData);
+    if (allowPublishing) {
+      EditorLocalStorage.set(EDITOR_LS_KEYS.PUBLISH_LIBRARY, libraryData);
+    }
     onClose();
-  }, [clonedLibItems, onClose, updateItemsInStorage, libraryData]);
+  }, [
+    allowPublishing,
+    clonedLibItems,
+    onClose,
+    updateItemsInStorage,
+    libraryData,
+  ]);
+
+  if (!allowPublishing) {
+    return (
+      <Dialog
+        onCloseRequest={onDialogClose}
+        title={t("buttons.renameLibraryItems")}
+        className="publish-library"
+      >
+        {renderLibraryItems()}
+        <DialogActionButton
+          actionType="primary"
+          label={t("buttons.done")}
+          onClick={onDialogClose}
+        />
+      </Dialog>
+    );
+  }
 
   const shouldRenderForm = !!libraryItems.length;
 

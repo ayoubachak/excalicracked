@@ -274,6 +274,7 @@
     "remove": "Remove",
     "embed": "Toggle embedding",
     "publishLibrary": "Rename or publish",
+    "renameLibraryItems": "Rename library items",
     "submit": "Submit",
     "confirm": "Confirm",
     "embeddableInteractionButton": "Click to interact"
@@ -354,7 +355,7 @@
     "bucketfill": "Bucket fill",
     "hand": "Hand (panning tool)",
     "extraTools": "More tools",
-    "mermaidToExcalidraw": "Mermaid to Excalidraw",
+    "mermaidToExcalidraw": "Import Mermaid",
     "convertElementType": "Toggle shape type"
   },
   "bucketfill": {
@@ -617,6 +618,7 @@
   },
   "welcomeScreen": {
     "app": {
+      "excalicrackedHeading": "Sketch ideas. Explain systems.",
       "center_heading": "Your drawings are saved in your browser's storage.",
       "center_heading_line2": "Browser storage can be cleared unexpectedly.",
       "center_heading_line3": "Save your work to a file regularly to avoid losing it.",
@@ -683,7 +685,7 @@
     "replacedToast": "Content replaced. {{shortcut}} to undo"
   },
   "mermaid": {
-    "title": "Mermaid to Excalidraw",
+    "title": "Import Mermaid",
     "button": "Insert",
     "description": "<flowchartLink>Flowcharts</flowchartLink>, <sequenceLink>Sequence</sequenceLink>, <classLink>Class</classLink>, <stateLink>State</stateLink> and <erdLink>Entity Relationship</erdLink> diagrams, <ganttLink>Gantt charts</ganttLink>, <quadrantLink>Quadrant charts</quadrantLink> and <timelineLink>Timelines</timelineLink> are converted to Excalidraw elements. Other types are inserted as an image.",
     "syntax": "Mermaid Syntax",

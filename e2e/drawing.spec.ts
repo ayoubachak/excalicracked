@@ -9,6 +9,9 @@ import type { Page } from "@playwright/test";
 async function saveDrawing(page: Page): Promise<ExportedDataState> {
   await page.getByTestId("main-menu-trigger").click();
   await page.getByRole("menuitem", { name: "Save to...", exact: true }).click();
+  await expect(
+    page.getByRole("dialog").getByText(/excalidraw\+|shareable link/i),
+  ).toHaveCount(0);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Save to file", exact: true }).click(),

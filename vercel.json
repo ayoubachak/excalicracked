@@ -4,16 +4,8 @@
       "source": "/(.*)",
       "headers": [
         {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://excalidraw.com"
-        },
-        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
-        },
-        {
-          "key": "Feature-Policy",
-          "value": "*"
         },
         {
           "key": "Referrer-Policy",
@@ -27,10 +19,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://excalidraw.com"
         }
       ]
     },
@@ -40,34 +28,8 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/webex/:match*",
-      "destination": "https://for-webex.excalidraw.com"
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "vscode.excalidraw.com"
-        }
-      ],
-      "destination": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor"
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/excalidraw-plus-export",
-      "destination": "/index.html"
     }
   ],
   "framework": null,
