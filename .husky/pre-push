@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+# Git sends ref updates on stdin. A push can publish a new ref even when its
+# commits are already available on another branch, so review every push.
+IFS= read -r update || exit 0
+
+if ! ( : </dev/tty ) 2>/dev/null; then
+  echo "Push blocked. Review and publish from a maintainer terminal." >&2
+  exit 1
+fi
+
+printf 'Have you reviewed the exact refs, diffs, messages, and destination? Type PUBLISH to continue: ' >/dev/tty
+IFS= read -r confirmation </dev/tty
+if [ "$confirmation" != "PUBLISH" ]; then
+  echo "Push cancelled." >&2
+  exit 1
+fi

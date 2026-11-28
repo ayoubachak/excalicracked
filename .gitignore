@@ -1,8 +1,7 @@
 .DS_Store
-.env.development.local
+.env
+.env.*.local
 .env.local
-.env.production.local
-.env.test.local
 .envrc
 .eslintcache
 .history
@@ -27,3 +26,8 @@ dev-dist
 html
 meta*.json
 .claude
+.codex/
+.husky/_/
+*.private.md
+private-notes/
+conversation-dumps/

@@ -1,6 +1,6 @@
 # Contributing to ExcaliCracked
 
-ExcaliCracked is a personal fork maintained for experimentation and everyday use. Small fixes, ideas, and focused pull requests are welcome.
+Small fixes, ideas, and focused pull requests are welcome.
 
 ## Development
 
@@ -10,6 +10,12 @@ ExcaliCracked is a personal fork maintained for experimentation and everyday use
 4. Before opening a pull request, run the relevant check for your change. The repository also provides `yarn test:all` for the full upstream check suite.
 
 Please describe what changed and how you checked it. Keep pull requests focused and preserve Excalidraw's existing license and attribution notices.
+
+## Public repository privacy
+
+Read [AGENTS.md](AGENTS.md) before contributing. This repository and every pushed branch are public. Do not include conversation content, prompts, personal details, local logs, or private configuration in code, documentation, commit messages, pull requests, issues, or artifacts. Review the full outgoing diff before publishing; automated secret scanners cannot determine whether otherwise valid text reveals private context.
+
+Follow [PUBLICATION_POLICY.md](PUBLICATION_POLICY.md) to install the local commit and push checks.
 
 ## Keeping up with Excalidraw
 
